@@ -175,6 +175,9 @@
     </div>
   </section>
 
+<!-- Lenis: scorrimento morbido con rotellina/trackpad (galleria Scroll su
+     desktop, indice e scheda su tablet). File locale, nessun servizio esterno -->
+<script src="js/lenis.min.js?v=1.3.30"></script>
 <script>
 
   /* ============================================================
@@ -557,7 +560,8 @@
     el.style.transition = `opacity ${fadeDuration}ms cubic-bezier(.23,1,.32,1)`;
     el.style.opacity = "0";
     setTimeout(()=>{
-      el.scrollLeft = left;
+      if(el.__lenis) jumpScroll(el, left);
+      else el.scrollLeft = left;
       requestAnimationFrame(()=>{
         el.style.opacity = "1";
         setTimeout(()=>{ el.style.transition = prevTransition; }, fadeDuration);
@@ -565,7 +569,61 @@
     }, fadeDuration);
   }
 
-  /* rotellina → scorrimento orizzontale accompagnato: prima ogni scatto
+  /* ============================================================
+     SCORRIMENTO MORBIDO (Lenis)
+     Desktop: galleria Scroll del dettaglio, in orizzontale (rotellina e
+     trackpad in entrambe le direzioni). Tablet: indice e scheda progetto.
+     Al tocco resta lo scorrimento nativo (Lenis non lo tocca); telefono
+     escluso. Ogni contenitore ha la sua istanza (el.__lenis): chi sposta
+     lo scorrimento da codice passa da jumpScroll, così Lenis non "tira"
+     verso la posizione vecchia. Con "riduci movimento" Lenis non ammorbidisce
+     ============================================================ */
+  const desktopMQ = matchMedia("(min-width:1280px)");
+  const tabletMQ = matchMedia("(min-width:801px) and (max-width:1279px)");
+  const smoothScrollers = new Set();
+  function smoothScroll(el, orientation){
+    if(!el || !window.Lenis) return null;
+    if(el.__lenis) return el.__lenis;
+    el.__lenis = new Lenis({
+      wrapper: el, content: el, eventsTarget: el,
+      orientation,
+      gestureOrientation: orientation === "horizontal" ? "both" : "vertical",
+      /* misure dal contenitore stesso (scrollWidth/scrollHeight): la
+         galleria non ha un unico figlio da misurare */
+      naiveDimensions: true,
+      lerp: 0.1,
+      autoRaf: true,
+    });
+    smoothScrollers.add(el);
+    return el.__lenis;
+  }
+  function dropSmoothScroll(el){
+    if(!el || !el.__lenis) return;
+    el.__lenis.destroy();
+    el.__lenis = null;
+    smoothScrollers.delete(el);
+  }
+  /* schede ricostruite (cambio filtro): le istanze dei vecchi elementi */
+  function pruneSmoothScrollers(){
+    smoothScrollers.forEach(el => { if(!el.isConnected) dropSmoothScroll(el); });
+  }
+  /* sposta subito lo scorrimento, tenendo Lenis allineato */
+  function jumpScroll(el, pos){
+    if(el && el.__lenis) el.__lenis.scrollTo(pos, {immediate:true, force:true});
+  }
+  desktopMQ.addEventListener("change", ()=>{
+    if(!desktopMQ.matches) dropSmoothScroll(document.getElementById("detail-gallery"));
+    else if(galleryViewMode === "scroll") smoothScroll(document.getElementById("detail-gallery"), "horizontal");
+  });
+  tabletMQ.addEventListener("change", ()=>{
+    const gallery = document.getElementById("detail-gallery");
+    if(!tabletMQ.matches) smoothScrollers.forEach(el => { if(el !== gallery) dropSmoothScroll(el); });
+    else if(projectsMode === "grid") smoothScroll(document.getElementById("projects-index-grid"), "vertical");
+    else smoothScroll(document.querySelector("#projects-list .project-row.current"), "vertical");
+  });
+
+  /* rotellina → scorrimento orizzontale accompagnato (riserva, se Lenis
+     non è disponibile): prima ogni scatto
      della rotellina spostava la galleria di colpo di ~100px (a gradini).
      Qui si accumula una destinazione e ci si avvicina a ogni frame; con il
      trackpad i passi sono piccoli e il risultato resta immediato */
@@ -607,6 +665,7 @@
     requestAnimationFrame(()=>{
       el.style.overflow = "";
       el.scrollTop = 0; el.scrollLeft = 0;
+      jumpScroll(el, 0);
     });
   }
 
@@ -809,7 +868,9 @@
       /* si torna sempre all'elenco con lo scorrimento in cima, non dove
          l'utente l'aveva eventualmente lasciato l'ultima volta (solo
          mobile, l'indice a griglia desktop non scorre) */
-      document.getElementById("projects-index-grid").scrollTop = 0; /* mobile/tablet: la griglia scorre */
+      const indexGrid = document.getElementById("projects-index-grid");
+      indexGrid.scrollTop = 0; /* mobile/tablet: la griglia scorre */
+      if(tabletMQ.matches){ smoothScroll(indexGrid, "vertical"); jumpScroll(indexGrid, 0); }
     }
   }
 
@@ -909,6 +970,7 @@
        "corrente" anche dopo essere tornati all'elenco: senza questo reset,
        rientrando nello stesso progetto ci si ritroverebbe al punto in cui
        lo si era lasciato invece che all'inizio */
+    if(tabletMQ.matches){ pruneSmoothScrollers(); smoothScroll(row, "vertical"); }
     if(mobile) resetScroll(row);
     /* desktop: mentre si legge la scheda si decodificano le prime foto
        della pagina di dettaglio. Prima la prima foto si decodificava solo
@@ -1474,6 +1536,10 @@
     });
     gallery.scrollLeft = 0;
     gallery.scrollTop = 0;
+    if(galleryViewMode === "scroll" && desktopMQ.matches){
+      smoothScroll(gallery, "horizontal");
+      jumpScroll(gallery, 0);
+    } else dropSmoothScroll(gallery);
     layoutGridView();
     updateDetailDots();
   }
@@ -2061,6 +2127,7 @@
 
     gallery.onwheel = (e) => {
       if(galleryViewMode !== "scroll") return;
+      if(gallery.__lenis) return; /* ci pensa Lenis */
       if(window.matchMedia("(max-width:800px)").matches) return;
       /* trackpad in orizzontale: scorrimento nativo */
       if(e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
