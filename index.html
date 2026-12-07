@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="FS logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Federico Schinoppi Rossi - Communication designer">
-<meta name="twitter:description" content="Communication designer: brand identity, content and digital strategy">
+<meta name="twitter:description" content="Personal Website">
 <meta name="twitter:image" content="https://federicoschinoppi.github.io/Portfolio/img/og-image.png">
 
 <!-- il logo orizzontale non è leggibile in una scheda del browser: serve
@@ -46,20 +46,20 @@
      cache ai browser per 10 minuti (e Safari su iPad spesso di più):
      cambiando questo numero a ogni pubblicazione il browser è costretto a
      scaricare i CSS nuovi invece di usare quelli vecchi -->
-<link rel="stylesheet" href="css/style.css?v=20261127-12">
+<link rel="stylesheet" href="css/style.css?v=20261207-2">
 <!-- versione TABLET/IPAD: 801px–1279px, tra il layout mobile (≤800px) e
      quello laptop/desktop (≥1280px). Copre la maggior parte degli iPad in
      entrambi gli orientamenti (portrait e landscape), tranne l'iPad Pro
      12.9" in landscape (1366px) che ricade nel layout desktop — soglia
      comunque facile da spostare in un secondo momento se serve -->
-<link rel="stylesheet" href="css/tablet.css?v=20261127-12" media="(min-width:801px) and (max-width:1279px)">
+<link rel="stylesheet" href="css/tablet.css?v=20261207-2" media="(min-width:801px) and (max-width:1279px)">
 <!-- caricato fino a 1279px (mobile + tablet, vedi blocco iniziale di
      mobile.css): oltre quella soglia il browser lo
      scarica comunque (in background, per averlo pronto se la finestra si
      restringe) ma NON lo considera bloccante per il primo render su
      desktop/tablet larghi, dove tutte le regole al suo interno sono
      comunque inapplicabili -->
-<link rel="stylesheet" href="css/mobile.css?v=20261127-12" media="(max-width:1279px)">
+<link rel="stylesheet" href="css/mobile.css?v=20261207-2" media="(max-width:1279px)">
 </head>
 <body>
 
@@ -67,15 +67,15 @@
   <div class="intro-screen" id="intro-screen">
     <button class="intro-enter" id="intro-enter" aria-label="Enter site">
       <img src="img/svg/fs-white.svg" alt="" id="intro-logo">
-      <span class="intro-logo-placeholder" id="intro-logo-placeholder">Image — replace with yours<br>(fs-white.svg)</span>
+      <span class="intro-logo-placeholder" id="intro-logo-placeholder">Federico Schinoppi Rossi</span>
     </button>
     <span class="intro-enter-label">click to enter</span>
   </div>
 
   <!-- HEADER GLOBALE -->
   <header class="site-header">
-    <span class="logo-placeholder" id="header-logo-placeholder" data-nav="home">LOGO</span>
-    <img src="img/svg/fs-blu.svg" alt="Logo" id="header-logo" style="display:none;" data-nav="home">
+    <span class="logo-placeholder" id="header-logo-placeholder" data-nav="home">FSR</span>
+    <img src="img/svg/fs-blu.svg" alt="Federico Schinoppi Rossi" id="header-logo" style="display:none;" data-nav="home">
   </header>
 
   <!-- FOOTER GLOBALE -->
@@ -186,7 +186,7 @@
   const CONFIG = {
     name: "Federico Schinoppi Rossi",
     tagline: "THE METHOD IN CREATIVITY",
-    bio: "Being a designer means knowing how to design. Every project requires method, organization, research, and perseverance, but above all, passion and creativity. In every project I bring my relational, rational, and creative skills into play, always with a touch of lightheartedness.",
+    bio: "Being a designer means knowing how to design. Every project requires method, organization, research, and perseverance, but above all, passion and creativity. I bring my interpersonal, rational, and creative skills into every project, without ever taking myself too seriously.",
     skills: ["Brand Design", "Social Media Management", "Digital Strategy"],
     email: "schinoppirossi.federico@gmail.com",
     phone: "+39 338 1291772",
@@ -204,13 +204,14 @@
     {
       id: "kappa-futur-festival",
       name: "Kappa Futur Festival",
-      categories: ["Brand Identity"],
+      categories: ["Brand Design"],
       tags: ["Interaction Design", "Brand Design", "UX/UI", "Event Design"],
       year: "2026",
-      client: "Politecnico of Milan",
+      client: "Politecnico di Milano",
       team: ["Pietro Alborghetti", "Giulia Cavaliere", "Silvia Colli", "Stella Zanardi"],
+      role: "Concept & Strategy, App Prototyping, Interactive Demo Development",
       blurb: "A collective and connected ritual",
-      description: "A group project reimagining the 2028 edition of Kappa Futur Festival through a complex interactive system. The goal was to enrich the attendee experience and connect participants with one another, turning the festival into a collective, connected journey.",
+      description: "A group project reimagining the 2028 edition of Kappa Futur Festival through an interactive system. The goal was to enrich the attendee experience and connect participants with one another, turning the festival into a shared journey.",
       cover: "img/pj/01-kff/00-cop-kff.webp",
       mosaic: [
         "a b b c c e",
@@ -233,13 +234,14 @@
     {
       id: "cleo",
       name: "CLEO",
-      categories: ["Brand Identity"],
+      categories: ["Brand Design"],
       tags: ["Brand Design", "Editorial Design", "Brand Experience", "Content Strategy"],
       year: "2024",
-      client: "Politecnico of Milan",
+      client: "Politecnico di Milano",
       team: ["Chiara Agnelli", "Chiara Campironi", "Giulia d'Ercole", "Vittorio Paulato"],
+      role: "Research, Concept & Strategy, Brand Identity Design, Editorial Design & Brand Book",
       blurb: "Cleopatra reimagined in jewelry",
-      description: "A tribute to Cleopatra's hidden facets and mythological presence, translated into a luxury jewelry brand. The identity was built from a deep study of her character, then extended into a full brand experience.",
+      description: "A tribute to Cleopatra's hidden facets and mythological presence, translated into a luxury jewelry brand. The identity was built from an in-depth study of her character, then extended into a full brand experience.",
       cover: "img/pj/02-cleo/00-cop-cleo.webp",
       innerCover: "img/pj/02-cleo/cop-interna.webp", innerCoverX: 0.507,
       mosaic: [
@@ -263,13 +265,14 @@
     {
       id: "la-manega",
       name: "La Manèga",
-      categories: ["Brand Identity"],
+      categories: ["Brand Design"],
       tags: ["Brand Design", "Web Design", "Brand Experience", "Content Strategy"],
       year: "2025",
-      client: "Politecnico of Milan",
+      client: "Politecnico di Milano",
       team: ["Chiara Campironi", "Nicole Di Gregorio", "Martina Pastorelli", "Vittorio Paulato", "Federico Pucci"],
+      role: "Research, Concept & Strategy, Brand Identity Design, Website Prototyping",
       blurb: "Authentic heritage, refined presence",
-      description: "A visual refresh for La Manèga, a winery at the heart of Franciacorta. The brand identity was redesigned to meet the owners' needs, giving the company's image a more authentic, refined presence.",
+      description: "A visual refresh for La Manèga, a winery in the heart of Franciacorta. The brand identity was redesigned to meet the owners' needs, giving the company a more authentic, refined image.",
       cover: "img/pj/03-manega/00-cop-manega.webp",
       mosaic: [
         "a a b b c d",
@@ -292,13 +295,14 @@
     {
       id: "blesh",
       name: "Blesh",
-      categories: ["Brand Identity", "Content Strategy"],
+      categories: ["Brand Design", "Content Strategy"],
       tags: ["Brand Design", "Market Analysis", "Content Strategy"],
       year: "2023",
-      client: "Politecnico of Milan",
+      client: "Politecnico di Milano",
       team: ["Valentina Bestetti", "Chiara Campironi", "Allegra Costato", "Anna Chiara Marsili", "Vittorio Paulato", "Beatrice Nati", "Pietro Zanotto"],
+      role: "Research, Concept & Strategy, Brand Identity Design",
       blurb: "One drink, new connections",
-      description: "A new non-alcoholic drink built to spark the evening among friends at a bar. Market analysis guided the brand's positioning, followed by the visual identity and promotional strategy.",
+      description: "A new non-alcoholic drink designed to spark nights out with friends. Market analysis guided the brand's positioning, followed by the visual identity and promotional strategy.",
       cover: "img/pj/06-blesh/00-cop-blesh.webp",
       innerCover: "img/pj/06-blesh/cop-interna.webp", innerCoverX: 0.482,
       mosaic: [
@@ -325,10 +329,11 @@
       categories: ["Content Strategy"],
       tags: ["Accessibility Design", "Content Strategy", "Web Design", "Editorial Design"],
       year: "2026",
-      client: "Politecnico of Milan",
+      client: "Politecnico di Milano",
       team: ["Chiara Balestra", "Teresa Barbieri", "Sofiia Dutchina", "Samantha Fabbri"],
+      role: "Research, Concept & Strategy, Web Development, Tactile Artifact Fabrication",
       blurb: "Art made accessible",
-      description: "A collaboration with the Museo Tattile Statale Omero to make Roberto Papini's artworks accessible to blind, low-vision, and deaf audiences. The project translated the artist's work into tactile experiences, a tactile book, and video content, supported by a descriptive website with audio guides.",
+      description: "A collaboration with the Museo Tattile Statale Omero to make Roberto Papini's artworks accessible to blind, low-vision, and deaf audiences. The project translated the artist's work into hands-on experiences, a tactile book, and video content, supported by a descriptive website with audio guides.",
       cover: "img/pj/04-sinfonie/00-cop-sinfonie.webp",
       mosaic: [
         "a a b b c c",
@@ -353,11 +358,12 @@
       name: "ASD Oratorio Sale",
       categories: ["Content Strategy"],
       tags: ["Social Media Management", "Content Strategy", "Digital Strategy"],
-      year: "From 2024",
+      year: "Since 2024",
       client: "ASD Oratorio Sale Gussago",
-      team: ["Personal Work"],
+      team: ["Solo project"],
+      role: "Social Media Strategy, Social Media Management, Content Creation & Distribution",
       blurb: "Six teams, one voice",
-      description: "Social media management and communication for a historic football club in the Brescia football scene, overseeing six different teams under a single society at the same time.",
+      description: "Social media management and communication for a historic football club in the Brescia area, overseeing six different teams under a single organisation at the same time.",
       cover: "img/pj/05-sale/00-cop-sale.webp", gridCover: "img/pj/05-sale/cop-griglia.webp",
       mosaic: [
         "a c b d e e",
@@ -381,11 +387,12 @@
       id: "oratorio-gussago",
       name: "Oratorio Gussago",
       hidden: true,
-      categories: ["Brand Identity"],
+      categories: ["Brand Design"],
       tags: ["Brand Design", "Web Design", "Social Media Management", "Content Strategy"],
       year: "2024",
       client: "Parrocchia Santa Maria Assunta",
       team: ["Michele Greotti"],
+      role: "Brand Designer, Web Designer",
       blurb: "New identity, same community",
       description: "A personal project, developed with a friend, giving new visual form to the Gussago oratory. The identity was rebuilt to reflect the community's spirit, alongside redesigned and consistent communication channels.",
       cover: "img/pj/07-oratorio/00-cop oraz.webp",
@@ -414,8 +421,9 @@
       categories: ["Content Strategy"],
       tags: ["Digital Strategy", "Market Analysis", "Brand Strategy", "Content Strategy"],
       year: "2025",
-      client: "Politecnico of Milan",
+      client: "Politecnico di Milano",
       team: ["Viola Ambrosini", "Francesca Bianchi", "Giorgia Fontana", "Renata Romagnuolo", "Matteo Roscigno"],
+      role: "Digital Strategist, Market Analyst",
       blurb: "Closing the gap with Gen Z",
       description: "A repositioning project aimed at bringing Confartigianato closer to Gen Z. Starting from market and competitor analysis, the brand proposition was restructured and the content strategy rebuilt to speak to a younger audience.",
       cover: "img/pj/08-confartigianato/00-cop-confartigianato.webp",
@@ -683,7 +691,7 @@
   }
   function hideIntroLogo(){
     introLogo.style.display = "none";
-    introPlaceholder.style.display = "block";
+    introPlaceholder.style.display = "flex";
   }
   introLogo.addEventListener("load", revealIntroLogo);
   introLogo.addEventListener("error", hideIntroLogo);
@@ -1239,7 +1247,7 @@
   const aboutPhoto = document.getElementById("about-photo");
   (function loadAboutPhoto(){
     const img = new Image();
-    img.alt = "Foto di " + CONFIG.name;
+    img.alt = "Portrait of " + CONFIG.name;
     img.onload = () => { aboutPhoto.innerHTML = ""; aboutPhoto.appendChild(img); };
     img.onerror = () => {};
     img.src = CONFIG.photoPath;
@@ -1292,7 +1300,7 @@
      RENDER: FILTRI + LISTA PROGETTI
      ============================================================ */
   function renderFilters(){
-    const categories = ["all", "Brand Identity", "Content Strategy"];
+    const categories = ["all", "Brand Design", "Content Strategy"];
     const container = document.getElementById("filters");
     container.innerHTML = categories.map(cat => {
       const label = cat === "all" ? "All" : cat;
@@ -1389,7 +1397,8 @@
       const moreFields = [
         ["Year", p.year],
         ["Client", p.client],
-        ["Team", p.team.join(", ")]
+        ["Team", p.team.join(", ")],
+        ["Role", p.role]
       ].filter(([,value]) => value);
       return `
       <div class="project-row" data-project="${p.id}">
@@ -1406,7 +1415,7 @@
               <span class="eyebrow about-tagline">${p.blurb}</span>
               <p class="about-bio">${p.description}</p>
               <div class="about-skills">
-                <span class="eyebrow" style="margin-bottom:12px;">Tags</span>
+                <span class="eyebrow" style="margin-bottom:12px;">Areas</span>
                 <ul>${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
               </div>
             </div>
@@ -1432,7 +1441,7 @@
               <div class="project-row-more-collapse">
                 <ul class="project-row-more-list">
                   <li class="more-desc-row"><span class="more-value">${p.description}</span></li>
-                  <li class="more-tags-row"><span class="more-label">Tags</span><span class="more-value">${p.tags.join(", ")}</span></li>
+                  <li class="more-tags-row"><span class="more-label">Areas</span><span class="more-value">${p.tags.join(", ")}</span></li>
                   ${moreFields.map(([label, value]) => `<li><span class="more-label">${label}</span><span class="more-value">${value}</span></li>`).join("")}
                 </ul>
               </div>
@@ -2064,7 +2073,7 @@
       }
       return `
         <div class="gallery-item-wrap">
-          <div class="gallery-item">Image ${i+1} — replace with yours<br>(${project.name})</div>
+          <div class="gallery-item">Image coming soon</div>
         </div>`;
     });
   }

@@ -189,8 +189,7 @@ img, video{
 .intro-logo-placeholder{
   width:min(320px,75vw);
   aspect-ratio:1/1;
-  display:flex; align-items:center; justify-content:center;
-  border:1px dashed #ffffff;
+  display:none; align-items:center; justify-content:center;
   color:#ffffff;
   font-family:var(--font-body);
   font-size:0.82rem; text-align:center; letter-spacing:0.02em;
@@ -223,8 +222,7 @@ img, video{
   font-family:var(--font-body);
   font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--text-secondary);
-  border:1px dashed var(--accent);
-  padding:6px 16px;
+  display:none;
 }
 
 /* ============================================================
@@ -1006,6 +1004,8 @@ html.vt .index-tile, html.vt #view-projects .projects-list-wrap{animation:none;}
   .project-row-main{display:none;}
   /* niente riga titolo in testa alla colonna: il testo parte dal margine */
   .project-row-about .about-body{padding-top:var(--edge);}
+  /* finestre basse: Areas e Info non si toccano mai (la colonna scorre) */
+  .project-row-about .about-spacer{min-height:var(--edge);}
 }
 
 /* un solo bottone (View Project) a tutta larghezza, al posto dei due download */
