@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FS logo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Federico Schinoppi Rossi - Communication designer">
+<meta name="twitter:title" content="Federico Schinoppi Rossi">
 <meta name="twitter:description" content="Personal Website">
 <meta name="twitter:image" content="https://federicoschinoppi.github.io/Portfolio/img/og-image.png">
 
@@ -39,27 +39,26 @@
     document.documentElement.classList.add("standalone");
   }
 </script>
-<link rel="preload" href="font/NeueHaasDisplay-Roman.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="font/NeueHaasDisplay-Thin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/svg/fs-white.svg" as="image">
 <!-- ?v=…: numero di versione dei CSS. GitHub Pages fa tenere i file in
      cache ai browser per 10 minuti (e Safari su iPad spesso di più):
      cambiando questo numero a ogni pubblicazione il browser è costretto a
      scaricare i CSS nuovi invece di usare quelli vecchi -->
-<link rel="stylesheet" href="css/style.css?v=20261207-2">
+<link rel="stylesheet" href="css/style.css?v=20261208-4">
 <!-- versione TABLET/IPAD: 801px–1279px, tra il layout mobile (≤800px) e
      quello laptop/desktop (≥1280px). Copre la maggior parte degli iPad in
      entrambi gli orientamenti (portrait e landscape), tranne l'iPad Pro
      12.9" in landscape (1366px) che ricade nel layout desktop — soglia
      comunque facile da spostare in un secondo momento se serve -->
-<link rel="stylesheet" href="css/tablet.css?v=20261207-2" media="(min-width:801px) and (max-width:1279px)">
+<link rel="stylesheet" href="css/tablet.css?v=20261208-4" media="(min-width:801px) and (max-width:1279px)">
 <!-- caricato fino a 1279px (mobile + tablet, vedi blocco iniziale di
      mobile.css): oltre quella soglia il browser lo
      scarica comunque (in background, per averlo pronto se la finestra si
      restringe) ma NON lo considera bloccante per il primo render su
      desktop/tablet larghi, dove tutte le regole al suo interno sono
      comunque inapplicabili -->
-<link rel="stylesheet" href="css/mobile.css?v=20261207-2" media="(max-width:1279px)">
+<link rel="stylesheet" href="css/mobile.css?v=20261208-4" media="(max-width:1279px)">
 </head>
 <body>
 
@@ -139,7 +138,7 @@
         <div class="about-contacts" id="about-contacts"></div>
       </div>
       <div class="about-photo" id="about-photo">
-        <div class="about-photo-placeholder">Photo — replace with your image</div>
+        <div class="about-photo-placeholder"></div>
       </div>
     </div>
   </section>
@@ -192,8 +191,8 @@
     phone: "+39 338 1291772",
     instagramHandle: "@_schinooo",
     instagramUrl: "https://instagram.com/_schinooo", // TODO: verifica che l'URL sia corretto
-    cvPath: "download/Curriculum Vitae - Federico Schinoppi Rossi.pdf",
-    portfolioPath: "download/Portfolio - Federico Schinoppi Rossi.png",
+    cvPath: "download/CV - Federico Schinoppi Rossi.pdf",
+    portfolioPath: "download/PORTFOLIO - Federico Schinoppi Rossi.png",
     photoPath: "img/about.jpg"
   };
 
@@ -300,6 +299,7 @@
       year: "2023",
       client: "Politecnico di Milano",
       team: ["Valentina Bestetti", "Chiara Campironi", "Allegra Costato", "Anna Chiara Marsili", "Vittorio Paulato", "Beatrice Nati", "Pietro Zanotto"],
+      teamBreakBefore: "Beatrice Nati", // a capo forzato su desktop nella riga Team
       role: "Research, Concept & Strategy, Brand Identity Design",
       blurb: "One drink, new connections",
       description: "A new non-alcoholic drink designed to spark nights out with friends. Market analysis guided the brand's positioning, followed by the visual identity and promotional strategy.",
@@ -363,7 +363,7 @@
       team: ["Solo project"],
       role: "Social Media Strategy, Social Media Management, Content Creation & Distribution",
       blurb: "Six teams, one voice",
-      description: "Social media management and communication for a historic football club in the Brescia area, overseeing six different teams under a single organisation at the same time.",
+      description: "Social media management and communication for a historic football club in the Brescia area, overseeing six different teams under a single organization at the same time.",
       cover: "img/pj/05-sale/00-cop-sale.webp", gridCover: "img/pj/05-sale/cop-griglia.webp",
       mosaic: [
         "a c b d e e",
@@ -928,32 +928,42 @@
     if(document.hidden || !document.querySelector("#view-projects.visible")){ update(); return; }
     if(!isCardViewport()){ pageSwapProjects(update); return; }
     if(!document.startViewTransition || !isTabletViewport()){ update(); return; }
-    document.documentElement.classList.add("vt");
-    const vt = document.startViewTransition(async ()=>{
-      update();
-      /* la foto della scheda entra già disegnata, non a metà caricamento
-         (al massimo 150ms di attesa, poi si parte comunque) */
-      const img = readyImg && readyImg();
-      if(img && img.decode) await Promise.race([img.decode().catch(()=>{}), new Promise(r=> setTimeout(r, 150))]);
+    /* la foto della scheda entra già disegnata, non a metà caricamento: la
+       si decodifica PRIMA della transizione (al massimo 150ms, poi si parte
+       comunque), con la pagina ancora viva. Dentro la transizione l'attesa
+       teneva lo schermo fermo e il tocco sembrava in ritardo */
+    const img = readyImg && readyImg();
+    const ready = img && img.decode
+      ? Promise.race([img.decode().catch(()=>{}), new Promise(r=> setTimeout(r, 150))])
+      : Promise.resolve();
+    ready.then(()=>{
+      document.documentElement.classList.add("vt");
+      const vt = document.startViewTransition(update);
+      vt.finished.finally(()=> document.documentElement.classList.remove("vt"));
     });
-    vt.finished.finally(()=> document.documentElement.classList.remove("vt"));
   }
 
   /* desktop, indice ↔ scheda e cambio filtro come un cambio di pagina
      (View Transition, vedi CSS pj-main): la schermata vecchia resta ferma
      sotto e la nuova la copre in dissolvenza, mai il bianco, senza
      movimenti. Senza View Transition: cambio immediato */
-  function pageSwapProjects(update){
-    if(prefersReducedMotion() || !document.startViewTransition){ update(); return; }
+  function pageSwapProjects(update, done){
+    if(prefersReducedMotion() || !document.startViewTransition){ update(); done && done(); return; }
     const root = document.documentElement;
     root.classList.add("vt-pj");
     const vt = document.startViewTransition(update);
-    vt.finished.finally(()=> root.classList.remove("vt-pj"));
+    vt.finished.finally(()=>{ root.classList.remove("vt-pj"); done && done(); });
   }
 
   function enterProjectRow(id, pushState = true){
-    swapProjectsMode(()=> enterProjectRowNow(id, pushState),
-      ()=> document.querySelector(`#projects-list .project-row[data-project="${id}"] img`));
+    /* tablet: la galleria della scheda si costruisce subito (è idempotente),
+       così la prima foto si può decodificare prima della transizione */
+    if(isTabletViewport()) populateProjectRowGallery(id);
+    swapProjectsMode(()=> enterProjectRowNow(id, pushState), ()=>{
+      const img = document.querySelector(`#projects-list .project-row[data-project="${id}"] img`);
+      if(img) img.loading = "eager";
+      return img;
+    });
   }
   function enterProjectRowNow(id, pushState){
     const container = document.getElementById("projects-list");
@@ -1181,6 +1191,26 @@
     if(pushState) pushNavState(name);
   }
 
+  /* freccia indietro cliccata col mouse: resta spessa (come all'hover) per
+     tutto il cambio pagina. Durante la transizione il puntatore non "vede"
+     più la freccia (colpisce la pagina intera), quindi perdeva l'hover,
+     tornava sottile e poi si ispessiva di nuovo: un tremolio. Le frecce
+     stanno nello stesso punto in tutte le pagine, quindi la classe vale per
+     tutte; alla prima mossa del mouse, a transizione finita, torna a
+     decidere il normale :hover */
+  let arrowHoldTimer = null;
+  document.querySelectorAll(".back-btn-inline").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      if(!matchMedia("(hover:hover)").matches) return;
+      const root = document.documentElement;
+      root.classList.add("arrow-hold");
+      clearTimeout(arrowHoldTimer);
+      arrowHoldTimer = setTimeout(()=>{
+        document.addEventListener("mousemove", ()=> root.classList.remove("arrow-hold"), {once:true});
+      }, 700);
+    });
+  });
+
   document.querySelectorAll("[data-nav]").forEach(el=>{
     el.addEventListener("click", () => {
       /* back-btn e titolo dentro la vista Detail tornano a Projects
@@ -1284,7 +1314,7 @@
 
     document.getElementById("about-contacts").innerHTML = `
       <div class="contact-list">
-        <a class="contact-link" data-label="${CONFIG.email}" href="mailto:${CONFIG.email}">${CONFIG.email}</a>
+        <a class="contact-link" data-label="${CONFIG.email}" href="mailto:${CONFIG.email}">${CONFIG.email.replace("@", "@<wbr>")}</a>
         <a class="contact-link" data-label="${CONFIG.phone}" href="tel:${CONFIG.phone.replace(/\s+/g,'')}">${CONFIG.phone}</a>
         <a class="contact-link" data-label="${CONFIG.instagramHandle}" href="${CONFIG.instagramUrl}" target="_blank" rel="noopener">${CONFIG.instagramHandle}</a>
       </div>
@@ -1318,19 +1348,25 @@
         /* cambiare filtro torna sempre all'indice a griglia: la scheda che
            si stava eventualmente guardando potrebbe non esistere più nel
            nuovo filtro */
-        const apply = ()=>{
-        projectsMode = "grid";
-        applyProjectsMode();
-        /* i pulsanti restano quelli: si spostano solo le classi. Ricostruirli
-           sotto il cursore spezzava la risposta al clic (il pulsante premuto
-           spariva a metà) e la scritta passava di peso di scatto */
+        /* i pulsanti restano quelli: si spostano solo le classi, e subito
+           (prima della transizione), così la voce cliccata risponde nello
+           stesso istante. Ricostruirli sotto il cursore spezzava la
+           risposta al clic e la scritta passava di peso di scatto */
         container.querySelectorAll(".filter-item, .filter-btn").forEach(el=>{
           el.classList.toggle("active", (el.dataset.filter || el.firstElementChild?.dataset.filter) === activeFilter);
         });
+        const apply = ()=>{
+        projectsMode = "grid";
+        applyProjectsMode();
         renderProjectsList();
         };
-        /* desktop: l'elenco nuovo copre il vecchio, senza bianco in mezzo */
-        if(!isCardViewport() && document.querySelector("#view-projects.visible")) pageSwapProjects(apply);
+        /* desktop: l'elenco nuovo copre il vecchio, senza bianco in mezzo.
+           vt-menu: la barra dei filtri resta viva durante la transizione
+           (vedi CSS menu-bar) */
+        if(!isCardViewport() && document.querySelector("#view-projects.visible")){
+          document.documentElement.classList.add("vt-menu");
+          pageSwapProjects(apply, ()=> document.documentElement.classList.remove("vt-menu"));
+        }
         else apply();
         /* ogni cambio filtro è un passo a sé nella cronologia: i tasti
            avanti/indietro del browser devono poter tornare al filtro
@@ -1397,7 +1433,9 @@
       const moreFields = [
         ["Year", p.year],
         ["Client", p.client],
-        ["Team", p.team.join(", ")],
+        /* teamBreakBefore: nome da cui la riga Team va a capo su desktop
+           (il <br> è nascosto sotto i 1280px, vedi .br-desk) */
+        ["Team", p.team.map(n => n === p.teamBreakBefore ? `<br class="br-desk">${n}` : n).join(", ")],
         ["Role", p.role]
       ].filter(([,value]) => value);
       return `
@@ -1422,7 +1460,7 @@
             <div class="about-spacer"></div>
             <span class="eyebrow about-contacts-label" style="padding:0 var(--edge); margin-bottom:4px;">Info</span>
             <div class="about-contacts">
-              <div class="contact-list">${moreFields.map(([label, value]) => `<span class="project-info-line">${label}: ${value}</span>`).join("")}</div>
+              <div class="contact-list">${moreFields.map(([label, value]) => `<span class="project-info-line"><span class="info-k">${label}:</span> ${value}</span>`).join("")}</div>
               <div class="btn-row btn-row-single">
                 <button class="tab tab-box project-row-view-btn" data-project="${p.id}"><span class="tab-label">View Project</span><span class="tab-arrow"><svg class="icon-svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z"/></svg></span></button>
               </div>
@@ -1501,10 +1539,12 @@
     });
   }
 
-  /* Scroll ↔ Grid: la galleria esce, cambia disposizione mentre è
-     invisibile, aspetta che le foto siano decodificate e già al loro posto
-     (mosaico misurato) e solo allora rientra. Prima rientrava subito
-     mentre le foto della Grid caricavano e si sistemavano: tremolava */
+  /* Scroll ↔ Grid: il pulsante risponde subito; le foto della disposizione
+     nuova vengono decodificate PRIMA della transizione (fino a 400ms),
+     mentre la pagina resta viva, e solo allora la disposizione nuova copre
+     la vecchia (View Transition, niente bianco in mezzo). Prima l'attesa
+     stava dentro la transizione, e per tutto quel tempo il browser teneva
+     lo schermo fermo: il clic sembrava in ritardo */
   let gallerySwitchToken = 0;
   function switchGalleryMode(mode){
     if(mode === galleryViewMode) return;
@@ -1513,22 +1553,30 @@
     const gallery = document.getElementById("detail-gallery");
     const token = ++gallerySwitchToken;
     const reduced = prefersReducedMotion();
-    /* la disposizione nuova copre la vecchia (View Transition): niente
-       bianco in mezzo. Lo scatto parte solo a foto decodificate e mosaico
-       misurato, fino a 400ms: intanto resta a schermo la vecchia */
-    const update = async ()=>{
+    const srcs = [...gallery.querySelectorAll(".gallery-item")].map(it => {
+      const img = it.querySelector("img");
+      if(!img) return null;
+      if(it.dataset.gridSrc) return mode === "grid" ? it.dataset.gridSrc : it.dataset.baseSrc;
+      return img.getAttribute("src");
+    }).filter(Boolean);
+    const ready = Promise.race([
+      Promise.all(srcs.map(src => { const im = new Image(); im.src = src; return im.decode().catch(()=>{}); })),
+      new Promise(r => setTimeout(r, 400)),
+    ]);
+    ready.then(()=>{
       if(token !== gallerySwitchToken) return;
-      applyGalleryViewMode();
-      const imgs = [...gallery.querySelectorAll("img")];
-      imgs.forEach(img => img.loading = "eager");
-      await Promise.race([
-        Promise.all(imgs.map(img => img.decode().catch(()=>{}))),
-        new Promise(r => setTimeout(r, 400)),
-      ]);
-      layoutGridView();
-    };
-    if(document.startViewTransition && !reduced) document.startViewTransition(update);
-    else update();
+      const update = ()=>{
+        applyGalleryViewMode();
+        gallery.querySelectorAll("img").forEach(img => img.loading = "eager");
+        layoutGridView();
+      };
+      if(document.startViewTransition && !reduced){
+        const root = document.documentElement;
+        root.classList.add("vt-menu");
+        document.startViewTransition(update).finished.finally(()=> root.classList.remove("vt-menu"));
+      }
+      else update();
+    });
   }
 
   function applyGalleryViewMode(){

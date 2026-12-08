@@ -14,3 +14,6 @@ download/qrcode.ai
 .claude/skills/
 .impeccable/
 skills-lock.json
+
+# impostazioni di Claude Code: non fanno parte del sito
+.claude/settings.json

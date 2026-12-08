@@ -173,8 +173,9 @@
   /* dentro More Info tornano descrizione e tag */
   .project-row-more-list .more-desc-row,
   .project-row-more-list .more-tags-row{display:flex;}
-  .more-desc-row .more-value{display:block; line-height:1.6; font-size:0.88rem;}
-  .more-tags-row .more-value{line-height:1.5;}
+  .more-desc-row .more-value{display:block; line-height:1.5; font-size:0.88rem; font-weight:400;}
+  /* descrizione un po' più staccata dalle righe etichetta/valore sotto */
+  .project-row-more-list .more-desc-row{margin-bottom:6px;}
 
   /* ---------- 8. TAP: "Info" in Bold finché è aperto ----------
      Stessa tecnica dell'hover desktop (vedi style.css, "hover delle
@@ -316,7 +317,7 @@
 
   /* "Contacts" in Medium invece del Bold delle altre etichette (.eyebrow):
      sopra a contatti scritti in Roman, il Bold pesava troppo */
-  .about-contacts-label{grid-area:clabel; margin-top:36px; align-self:start; font-weight:500;}
+  .about-contacts-label{grid-area:clabel; margin-top:36px; align-self:start;}
 
   /* foto: colonna stretta a piena altezza, quindi naturalmente verticale */
   .about-photo{
@@ -334,7 +335,9 @@
   .about-skills{display:none;}
 
   /* contatti: elenco verticale al posto delle skills, in regular invece che bold */
-  .contact-link{font-size:0.72rem; font-weight:400;}
+  .contact-link{font-size:0.72rem; font-weight:300; letter-spacing:0;}
+  /* titoletto Contacts alla stessa grandezza dei contatti */
+  #view-about .about-contacts-label{font-size:0.72rem;}
 
   /* download: le stesse due fasce affiancate di desktop (vedi .btn-row),
      qui a tutta larghezza dello schermo */
@@ -389,7 +392,7 @@
   /* il tag viene dopo il titolo nel markup: column-reverse lo porta sopra */
   .index-tile-text{flex:1; flex-direction:column-reverse; gap:6px;}
   .index-tile-title{font-size:clamp(0.92rem, 4.1vw, 1.1rem);}
-  .index-tile-tag{font-size:0.72rem;}
+  .index-tile-tag{font-size:0.76rem;}
   /* freccia centrata in verticale nella riga, non sul titolo.
      margin-right negativo: la punta (che nell'icona ha un quarto di vuoto a
      destra) arriva esattamente sul margine */

@@ -13,17 +13,12 @@
    ============================================================ */
 
 /* ============================================================
-   NEUE HAAS DISPLAY — font caricati localmente da /font
+   ARCHIVO — font caricato localmente da /font
    ============================================================ */
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-Thin.woff2') format('woff2'); font-weight:300; font-style:normal; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-Light.woff2') format('woff2'); font-weight:350; font-style:normal; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-LightItalic.woff2') format('woff2'); font-weight:350; font-style:italic; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-Roman.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-RomanItalic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-Mediu.woff2') format('woff2'); font-weight:500; font-style:normal; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-MediumItalic.woff2') format('woff2'); font-weight:500; font-style:italic; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
-@font-face{ font-family:'Neue Haas Grotesk'; src:url('../font/NeueHaasDisplay-BoldItalic.woff2') format('woff2'); font-weight:700; font-style:italic; font-display:swap; }
+/* Archivo (SIL Open Font License, libero anche per il web): variabile 100–900 */
+@font-face{ font-family:'Archivo'; src:url('../font/Archivo-latin-ext.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face{ font-family:'Archivo'; src:url('../font/Archivo-latin.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 
 :root{
   --bg:#fafeff;
@@ -47,7 +42,8 @@
   --edge:40px;
   --arrow-size:1.6rem;
 
-  --font-body:'Neue Haas Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  /* font di tutto il sito: per provarne un altro basta cambiare qui */
+  --font-body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
 
   /* un solo ritmo per tutto il sito: stessa curva ovunque, due durate —
      --t-hover per le risposte al cursore, --t-fade per ciò che entra/esce */
@@ -434,7 +430,7 @@ html.standalone .site-footer{align-items:center; padding-bottom:0;}
      istantaneo (vedi sotto, "curve dello scambio") */
   transition:none;
 }
-.filter-label{display:block; --label-spacing:0.08em; --hover-weight:500;}
+.filter-label{display:block; --label-spacing:0.08em; --hover-weight:600;}
 .contact-link{--label-spacing:0.05em;}
 .more-info-label{--label-spacing:0.06em; --hover-weight:500;}
 .filter-label::after, .contact-link::after, .more-info-label::after{
@@ -531,6 +527,9 @@ html.standalone .site-footer{align-items:center; padding-bottom:0;}
 @media (hover:hover){
   .back-btn-inline:hover .icon-svg{stroke-width:var(--hover-stroke);}
 }
+/* freccia appena cliccata: resta spessa durante il cambio pagina (vedi
+   arrow-hold in index.html) */
+html.arrow-hold .back-btn-inline .icon-svg{stroke-width:var(--hover-stroke);}
 .title-row h1{
   font-weight:400;
   font-size:clamp(1.7rem,3.6vw,2.5rem);
@@ -639,7 +638,7 @@ html.standalone .site-footer{align-items:center; padding-bottom:0;}
   opacity:0;
   transition:opacity var(--t-hover) var(--ease);
 }
-/* a riposo Roman; hover e voce selezionata in Medium, con la stessa copia
+/* a riposo Regular; hover e voce selezionata in Semibold, con la stessa copia
    sovrapposta di "hover delle scritte": la scritta si ispessisce sul posto
    e selezionando una voce le altre non si spostano */
 .filter-btn.active{color:var(--text);}
@@ -747,7 +746,7 @@ html.standalone .site-footer{align-items:center; padding-bottom:0;}
   overflow-wrap:break-word; word-break:break-word;
 }
 .index-tile-tag{
-  font-size:0.75rem; font-weight:350; line-height:1.2;
+  font-size:0.8rem; font-weight:350; line-height:1.2;
   color:var(--text-secondary);
 }
 
@@ -918,12 +917,12 @@ html.vt .index-tile, html.vt #view-projects .projects-list-wrap{animation:none;}
 .project-row-more-collapse.open{grid-template-rows:1fr; opacity:1; margin-top:14px;}
 .project-row-more-list{
   text-align:left;
-  display:flex; flex-direction:column; gap:10px;
+  display:flex; flex-direction:column; gap:14px;
   min-height:0; overflow:hidden;
 }
 .project-row-more-list li{display:flex; flex-direction:column; gap:2px;}
-.more-label{font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-secondary);}
-.more-value{font-size:0.85rem; color:var(--text);}
+.more-label{font-size:0.85rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-secondary);}
+.more-value{font-size:0.85rem; font-weight:300; letter-spacing:0; line-height:1.4; color:var(--text);}
 /* righe Tags/Descrizione dentro "More Info": nascoste su desktop (sono già
    visibili nella lista principale), vengono mostrate solo su mobile via mobile.css.
    Specificità aumentata (.project-row-more-list li) per battere la regola
@@ -956,12 +955,37 @@ html.vt .index-tile, html.vt #view-projects .projects-list-wrap{animation:none;}
    ".project-row .project-row-about" per battere ".about-left{display:contents}"
    di mobile.css, che viene caricato dopo */
 .project-row .project-row-about{display:none;}
-/* righe Info: come i contatti dell'About ma in Light (non sono link) */
+/* ---------- tipografia delle pagine progetto ----------
+   Un solo sistema su desktop, tablet e mobile: etichette in maiuscolo
+   della stessa grandezza del testo, in Bold (700); testi in Regular (400)
+   senza spaziatura tra le lettere, interlinea 1.5 (1.4 per i valori brevi).
+   Righe Info desktop nel formato "Year: 2026" */
 .project-info-line{
-  font-size:0.9rem; font-weight:350; letter-spacing:0.05em;
+  font-size:0.9rem; font-weight:300; letter-spacing:0; line-height:1.4;
   color:var(--text);
   overflow-wrap:break-word;
 }
+/* "Year:", "Client:"… in Semibold, il valore in Light */
+.info-k{font-weight:600;}
+/* a capo forzato in una riga Info: solo su desktop */
+.br-desk{display:none;}
+@media (min-width:1280px){ .br-desk{display:inline;} }
+
+/* stessi pesi e grandezze nella colonna testo dei progetti (desktop) e
+   nell'About: titoletto in alto in maiuscolo Bold alla grandezza del testo,
+   titoletti di sezione (Areas/Skills, Info/Contacts) e voci dell'elenco più
+   piccoli, descrizione in Regular con interlinea 1.5 */
+.project-row-about .contact-list, #view-about .contact-list{gap:8px;}
+.project-row-about .eyebrow, #view-about .eyebrow{font-size:0.9rem; font-weight:700; letter-spacing:0.04em;}
+.project-row-about .about-tagline, #view-about .about-tagline{margin-bottom:12px;}
+.project-row-about .about-bio, #view-about .about-bio{line-height:1.5; letter-spacing:0;}
+.project-row-about .about-skills, #view-about .about-skills{margin-top:32px;}
+.project-row-about .about-skills .eyebrow, #view-about .about-skills .eyebrow{margin-bottom:6px !important;}
+.project-row-about .about-skills li, #view-about .about-skills li{font-size:0.78rem; font-weight:400; letter-spacing:0.04em;}
+.project-row-about .about-skills .eyebrow, .project-row-about .about-contacts-label,
+#view-about .about-skills .eyebrow, #view-about .about-contacts-label{font-size:0.78rem;}
+/* contatti dell'About come le righe Info: Light, senza spaziatura */
+#view-about .contact-link{font-weight:300; letter-spacing:0; --label-spacing:0em;}
 /* indice e dettaglio: la fascia è il solo menu (filtri o Scroll/Grid), niente
    titolo. La riga titolo non occupa spazio e resta solo per la freccia,
    riportata al centro della fascia. Sotto gli 800px i menu sono nascosti e
@@ -1275,11 +1299,14 @@ html.vt .index-tile, html.vt #view-projects .projects-list-wrap{animation:none;}
    schermo che si rimpicciolisce sembra cedere, non rispondere.
    "scale" e non "transform": il back-btn ha già un transform che lo
    centra nella fascia, e verrebbe sovrascritto facendolo saltare */
-.filter-btn, .back-btn-inline, .lightbox-close, .project-row-more-toggle{
+.filter-btn, .lightbox-close, .project-row-more-toggle{
   transition:scale var(--t-press) var(--ease);
 }
 .filter-btn:active, .project-row-more-toggle:active{scale:.96;}
-.back-btn-inline:active, .lightbox-close:active{scale:.9;}
+.lightbox-close:active{scale:.9;}
+/* frecce indietro: ferme al clic, tutte uguali (resta solo l'ispessimento
+   all'hover). Lo stringersi si vedeva solo su alcune: il cambio pagina
+   parte subito e a volte lo interrompeva a metà */
 /* freccia indietro: l'icona è piccola (~16px), sul telefono il dito la
    mancava. Area di tocco allargata attorno, l'icona resta dov'è */
 .back-btn-inline::before{content:""; position:absolute; inset:-12px -14px;}
@@ -1327,6 +1354,14 @@ html.vt .index-tile, html.vt #view-projects .projects-list-wrap{animation:none;}
 ::view-transition-group(pj-main){animation:none;}
 ::view-transition-old(pj-main){animation:none;}
 ::view-transition-new(pj-main){animation:page-in-quick var(--t-fade) var(--ease-fade) both; mix-blend-mode:normal;}
+/* cambio filtro e Scroll/Grid: la barra dei menu resta viva durante la
+   transizione (la "new" è il live, la "old" si nasconde, niente dissolvenza),
+   così la voce cliccata passa di peso subito invece di entrare in
+   dissolvenza insieme al contenuto */
+html.vt-menu #filters, html.vt-menu #detail-view-toggle{view-transition-name:menu-bar;}
+::view-transition-group(menu-bar){animation:none;}
+::view-transition-old(menu-bar){display:none;}
+::view-transition-new(menu-bar){animation:none; mix-blend-mode:normal;}
 /* pieno già a metà corsa, poi finisce solo di salire: vecchio e nuovo
    testo restano sovrapposti il meno possibile */
 @keyframes page-in-quick{ from{opacity:0;} }
